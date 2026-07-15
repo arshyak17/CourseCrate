@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CourseCrate - Smart Academic Navigation Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Opening Animation Screen -->
+    <div id="openingAnimation" class="opening-animation active">
+        <div class="particles" id="particles"></div>
+        <div class="logo-container">
+            <div class="logo" id="mainLogo">
+                <span class="logo-text logo-left">COURSE</span>
+                <span class="logo-text logo-right">CRATE</span>
+            </div>
+            <div class="orbital-symbols">
+                <div class="symbol symbol-plus">+</div>
+                <div class="symbol symbol-minus">−</div>
+                <div class="symbol symbol-multiply">×</div>
+                <div class="symbol symbol-divide">÷</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentication Page -->
+    <div id="authPage" class="page-container">
+        <div class="auth-container">
+            <div class="glass-card auth-card">
+                <h1 class="auth-title">Welcome to CourseCrate</h1>
+                <p class="auth-subtitle">Your Smart Academic Navigation Platform</p>
+                
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="login">Login</button>
+                    <button class="tab-btn" data-tab="signup">Sign Up</button>
+                </div>
+
+                <form id="loginForm" class="auth-form active">
+                    <div class="form-group">
+                        <label for="loginEmail"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="loginEmail" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+                        <div class="password-input">
+                            <input type="password" id="loginPassword" required placeholder="Enter your password">
+                            <button type="button" class="toggle-password" data-input="loginPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <span>Login</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <form id="signupForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="fullName"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="fullName" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="username"><i class="fas fa-user-tag"></i> Username</label>
+                        <input type="text" id="username" required placeholder="Choose a username">
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age"><i class="fas fa-calendar"></i> Age</label>
+                            <input type="number" id="age" min="10" max="100" required placeholder="Your age">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone"><i class="fas fa-phone"></i> Phone</label>
+                            <input type="tel" id="phone" required placeholder="Phone number">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-lock"></i> Password</label>
+                        <div class="password-input">
+                            <input type="password" id="password" required placeholder="Create a password">
+                            <button type="button" class="toggle-password" data-input="password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword"><i class="fas fa-lock"></i> Confirm Password</label>
+                        <div class="password-input">
+                            <input type="password" id="confirmPassword" required placeholder="Confirm password">
+                            <button type="button" class="toggle-password" data-input="confirmPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <span>Create Account</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Education Level Selection -->
+    <div id="educationSelection" class="page-container">
+        <div class="selection-container">
+            <h1 class="page-title">Choose Your Education Level</h1>
+            <div class="selection-grid">
+                <div class="selection-card" data-level="school">
+                    <div class="card-icon"><i class="fas fa-compass"></i></div>
+                    <h2>Career Explorer</h2>
+                    <p>Take a 20-question career quiz to discover your ideal path and find matching colleges</p>
+                    <button class="btn-select">Discover My Career</button>
+                </div>
+                <div class="selection-card" data-level="college">
+                    <div class="card-icon"><i class="fas fa-university"></i></div>
+                    <h2>College</h2>
+                    <p>Choose your course and access specialized resources</p>
+                    <button class="btn-select">Select</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Career Discovery Quiz (replaces school class grid) -->
+    <div id="schoolSelection" class="page-container">
+        <div class="quiz-wrapper">
+            <div id="quizIntroScreen" class="quiz-intro glass-card">
+                <div class="quiz-intro-icon"><i class="fas fa-compass"></i></div>
+                <h1 class="quiz-intro-title">Discover Your Career Path</h1>
+                <p class="quiz-intro-sub">Answer 20 quick questions and we'll match you with the careers that fit your personality, interests, and strengths.</p>
+                <div class="quiz-intro-stats">
+                    <div class="quiz-stat"><span>20</span><small>Questions</small></div>
+                    <div class="quiz-stat"><span>~5</span><small>Minutes</small></div>
+                    <div class="quiz-stat"><span>6+</span><small>Careers</small></div>
+                </div>
+                <button class="btn-primary" id="startQuizBtn" style="max-width:280px;margin:0 auto;">
+                    <i class="fas fa-play"></i><span>Start Quiz</span>
+                </button>
+            </div>
+
+            <div id="quizScreen" style="display:none; width:100%; max-width:720px;">
+                <div class="quiz-progress-bar-wrap">
+                    <div class="quiz-meta">
+                        <span id="quizQuestionCounter">Question 1 / 20</span>
+                        <span id="quizProgressPct">0%</span>
+                    </div>
+                    <div class="quiz-progress-track">
+                        <div class="quiz-progress-fill" id="quizProgressFill"></div>
+                    </div>
+                </div>
+                <div class="glass-card quiz-card" id="quizCard">
+                    <div class="quiz-q-number" id="quizQNumber">Q1</div>
+                    <h2 class="quiz-question" id="quizQuestionText"></h2>
+                    <div class="quiz-options" id="quizOptions"></div>
+                </div>
+                <div class="quiz-nav">
+                    <button class="quiz-back-btn" id="quizBackBtn"><i class="fas fa-arrow-left"></i> Back</button>
+                </div>
+            </div>
+
+            <div id="quizResultScreen" style="display:none; width:100%; max-width:800px;">
+                <div class="glass-card quiz-result-card">
+                    <div class="quiz-result-header">
+                        <div class="quiz-result-icon" id="quizResultIcon"></div>
+                        <h1 class="quiz-result-title">Your Career Match</h1>
+                        <p class="quiz-result-sub" id="quizResultSub"></p>
+                    </div>
+                    <div id="quizTopMatches"></div>
+                    <div class="quiz-result-actions">
+                        <button class="btn-primary quiz-action-btn" id="exploreMoreBtn">
+                            <i class="fas fa-search"></i><span>Explore More Careers</span>
+                        </button>
+                        <button class="btn-select quiz-action-btn" id="selectCareerBtn">
+                            <i class="fas fa-check-circle"></i><span>Select This Career</span>
+                        </button>
+                    </div>
+                    <button class="quiz-retake-btn" id="retakeQuizBtn">
+                        <i class="fas fa-redo"></i> Retake Quiz
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- College Course Selection -->
+    <div id="courseSelection" class="page-container">
+        <div class="selection-container">
+            <h1 class="page-title">Choose Your Course</h1>
+            <div class="course-grid">
+                <div class="course-card" data-course="BCA">
+                    <div class="course-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>BCA</h3>
+                    <p>Bachelor of Computer Applications</p>
+                    <button class="btn-select">Select</button>
+                </div>
+                <div class="course-card" data-course="BSc">
+                    <div class="course-icon"><i class="fas fa-flask"></i></div>
+                    <h3>BSc</h3>
+                    <p>Bachelor of Science</p>
+                    <button class="btn-select">Select</button>
+                </div>
+                <div class="course-card" data-course="Law">
+                    <div class="course-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h3>Law</h3>
+                    <p>Bachelor of Laws</p>
+                    <button class="btn-select">Select</button>
+                </div>
+                <div class="course-card" data-course="Engineering">
+                    <div class="course-icon"><i class="fas fa-cogs"></i></div>
+                    <h3>Engineering</h3>
+                    <p>Bachelor of Engineering</p>
+                    <button class="btn-select">Select</button>
+                </div>
+                <div class="course-card" data-course="Psychology">
+                    <div class="course-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Psychology</h3>
+                    <p>Bachelor of Psychology</p>
+                    <button class="btn-select">Select</button>
+                </div>
+                <div class="course-card" data-course="Commerce">
+                    <div class="course-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Commerce</h3>
+                    <p>Bachelor of Commerce</p>
+                    <button class="btn-select">Select</button>
+                </div>
+                <div class="course-card" data-course="BA">
+                    <div class="course-icon"><i class="fas fa-book"></i></div>
+                    <h3>BA</h3>
+                    <p>Bachelor of Arts</p>
+                    <button class="btn-select">Select</button>
+                </div>
+                <div class="course-card" data-course="BBA">
+                    <div class="course-icon"><i class="fas fa-briefcase"></i></div>
+                    <h3>BBA</h3>
+                    <p>Bachelor of Business Administration</p>
+                    <button class="btn-select">Select</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- College Selection after Quiz -->
+    <div id="collegeFromQuiz" class="page-container">
+        <div class="selection-container">
+            <div id="cfqBack" style="text-align:center; margin-bottom:10px;">
+                <button class="quiz-retake-btn" onclick="navigateTo('schoolSelection'); document.getElementById('quizResultScreen').style.display='block'; document.getElementById('quizScreen').style.display='none'; document.getElementById('quizIntroScreen').style.display='none';">
+                    <i class="fas fa-arrow-left"></i> Back to Results
+                </button>
+            </div>
+            <h1 class="page-title" id="cfqTitle">Choose Your College</h1>
+            <p style="text-align:center;color:var(--text-dim);margin-bottom:30px;" id="cfqSubtitle">Colleges matched to your career path</p>
+            <div class="course-grid" id="cfqCollegeGrid"></div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="mainDashboard" class="dashboard-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>CourseCrate</h2>
+                <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard"><i class="fas fa-home"></i><span>Dashboard</span></a>
+                <a href="#" class="nav-item" data-page="career"><i class="fas fa-briefcase"></i><span>Career Explorer</span></a>
+                <a href="#" class="nav-item" data-page="college"><i class="fas fa-university"></i><span>College Explorer</span></a>
+                <a href="#" class="nav-item" data-page="deadlines"><i class="fas fa-calendar-alt"></i><span>Deadline Tracker</span></a>
+                <a href="#" class="nav-item" data-page="learning"><i class="fas fa-book-open"></i><span>Learning Hub</span></a>
+                <a href="#" class="nav-item" data-page="profile"><i class="fas fa-user"></i><span>Profile</span></a>
+                <a href="#" class="nav-item" data-page="switch"><i class="fas fa-exchange-alt"></i><span>Switch Course</span></a>
+                <a href="#" class="nav-item logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+            </nav>
+            <div class="theme-toggle-container">
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle"><i class="fas fa-bars"></i></button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="navbar-right">
+                    <div class="user-info">
+                        <span id="userNameDisplay">User</span>
+                        <div class="user-avatar"><i class="fas fa-user"></i></div>
+                    </div>
+                </div>
+            </header>
+            <div class="content-area" id="contentArea"></div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText"></span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
